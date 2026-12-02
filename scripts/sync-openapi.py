@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Sync mintlify-poc/openapi.json → sdk-config/fern/openapi/openapi.json
+"""Sync documentaciones/openapi.json (canonical) → sdk-config/fern/openapi/openapi.json
+
+The docs copy (mintlify-poc) may omit operations that are not listed publicly,
+so it must not be the source for the SDKs.
 
 Strips x-codeSamples extensions which break fern-typescript-node-sdk.
 Docs site (Mintlify) keeps them — only the SDK generator copy is stripped.
@@ -12,7 +15,7 @@ Usage:
 import json
 from pathlib import Path
 
-SRC = Path("/Users/macbook/Dessarrollos/mintlify-poc/openapi.json")
+SRC = Path("/Users/macbook/Dessarrollos/documentaciones/openapi.json")
 DST = Path(__file__).resolve().parent.parent / "fern" / "openapi" / "openapi.json"
 
 
